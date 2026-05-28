@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "security"
+    ignore:
+      # jjwt 0.12.x tem breaking changes na API — avaliar manualmente
+      - dependency-name: "io.jsonwebtoken:jjwt-api"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "io.jsonwebtoken:jjwt-impl"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "io.jsonwebtoken:jjwt-jackson"
+        update-types: ["version-update:semver-major"]

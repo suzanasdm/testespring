@@ -1,14 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: "maven"
-    directory: "/"
+    directory: "/VulnerableLab-Sprint-02-branch_sprint_3/VulnerableLab-master"
     schedule:
-      interval: "weekly"   # ou "daily"
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
       - "security"
-    reviewers:
-      - "seu-usuario-github"
-    commit-message:
-      prefix: "chore(deps)"
